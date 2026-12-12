@@ -703,3 +703,8 @@ body {
   pointer-events: none; /* Allows users to click buttons/links underneath */
   z-index: 9999;
 }
+
+.img-right img {
+  float: right;
+  margin: 0 0 1em 1em;
+}
