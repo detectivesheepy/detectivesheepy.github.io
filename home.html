@@ -70,9 +70,16 @@
 
   /* The long strip containing all the images */
   .marquee-content {
-    display: inline-flex;
-    gap: 20px;
+    display: flex;
+    width: max-content;
     animation: scroll-left 15s linear infinite;
+  }
+
+  .marquee-set {
+    display: flex;
+    flex-shrink: 0;
+    gap: 20px;
+    padding-right: 20px;
   }
 
   /* Image dimensions */
@@ -337,21 +344,23 @@ function copyStaticText() {
               <a href="https://sealshore.nekoweb.org/" target="_blank"><img src="https://file.garden/aF9Y2rjeJ2PqUbPh/sealshorebutton"></a>
               <a href="https://dimden.dev/"><img src="https://dimden.dev/services/images/88x31.gif"></a>
               <a href="https://atabook.org/"><img src="https://atabook.org/images/button.gif" alt="atabook - guestbook site" border="0"></a>
-             <a href="https://frutigeraeroarchive.org"><img src="https://frutigeraeroarchive.org/images/buttons/frutigeraeroarchive_button.png" alt="frutiger aero archive" border="0"></a>
+              <a href="https://frutigeraeroarchive.org"><img src="https://frutigeraeroarchive.org/images/buttons/frutigeraeroarchive_button.png" alt="frutiger aero archive" border="0"></a>
               <a href="https://max.nekoweb.org/"><img src="https://max.nekoweb.org/images/button.png" alt="max's apartment"></a>
               <a href="https://yeepsite.nekoweb.org" title="The Yeepsite"><img src="https://yeepsite.nekoweb.org/images/Button.webp" alt="Yeepsite" style="image-rendering: pixelated;"/></a>
               <a href="https://milkyway.moe/"><img src="https://milkyway.moe/milkybuttons/MiLKYStelle.gif"></a>
               <iframe width="88" height="31" style="border:none" src="https://melonsoda.nekoweb.org/button.html" name="buttonlink"></iframe>
-             <a href="https://area.nekoweb.org" title="GeoNetwork"><img src="https://area.nekoweb.org/button.png" alt="GeoNetwork" style="image-rendering: pixelated;"/></a>
+              <a href="https://area.nekoweb.org" title="GeoNetwork"><img src="https://area.nekoweb.org/button.png" alt="GeoNetwork" style="image-rendering: pixelated;"/></a>
               <a href="https://www.wikiwand.com/en/Autism" title="Autistic"><img src="https://qalle.neocities.org/88x31/pride-autism-fullcolour.png" alt="Autistic" style="image-rendering: pixelated;"/></a>
               <a href="https://www.ikea.com/fi/en/p/blahaj-soft-toy-shark-30373588/" title="BUY A BLAHAJ"><img src="https://qalle.neocities.org/88x31/pride-blahaj.png" alt="Blahaj" style="image-rendering: pixelated;"/></a>
               <a href="https://ellen.nekoweb.org" target="_blank"><img src="https://ellen.nekoweb.org/Images/website%20button.gif" alt="ellenthekat" title="oOoOoOo, you wanna click on this don't ya?"></a>
               <a href="https://rainboe.nekoweb.org/" target="new"><img src="https://rainboe.nekoweb.org/img/buttons/rainboe88x31.gif"></a>
-             <a href="https://ultrakill.nekoweb.org/" target="_blank"><img src="https://ultrakill.nekoweb.org/67.gif" alt="andromedagalaxy" title="this is my dumb moronic my website (im poop at coding)"></a>
-             <a href="https://mynekosworld.neocities.org/"><img src="https://mynekosworld.pages.dev/static/img/button/rolling1.gif" width="88" height="31" alt="My Nekos' World"></a>
-             <a href="https://numa-smells.nekoweb.org/"><img src="https://numa-smells.nekoweb.org/assets/images/button.gif"></a>
-             <a href="https://axelotl3001.neocities.org/" target="_blank"><img src="https://axelotl3001.neocities.org/buttons/websitebutton.png"></a>
-             
+              <a href="https://ultrakill.nekoweb.org/" target="_blank"><img src="https://ultrakill.nekoweb.org/67.gif" alt="andromedagalaxy" title="this is my dumb moronic my website (im poop at coding)"></a>
+              <a href="https://mynekosworld.neocities.org/"><img src="https://mynekosworld.pages.dev/static/img/button/rolling1.gif" width="88" height="31" alt="My Nekos' World"></a>
+              <a href="https://numa-smells.nekoweb.org/"><img src="https://numa-smells.nekoweb.org/assets/images/button.gif"></a>
+              <a href="https://axelotl3001.neocities.org/" target="_blank"><img src="https://axelotl3001.neocities.org/buttons/websitebutton.png"></a>
+              <a href="https://girlcodedcreature.nekoweb.org/"><img src="https://girlcodedcreature.nekoweb.org/assets/buttons/my-site/girlcoded2.gif"></a>
+
+
             </div>
           </div>
 
@@ -551,6 +560,26 @@ This site is part of <a href="https://jack-dawlia.neocities.org/page/shrines/ult
     'floating-chat.donateButton.background-color': '#caec8a',
     'floating-chat.donateButton.text-color': '#372558'
   });
+</script>
+<script>
+  const marquee = document.querySelector(".marquee-content");
+
+  if (marquee) {
+    const firstSet = document.createElement("div");
+    firstSet.className = "marquee-set";
+
+    while (marquee.firstChild) {
+      if (marquee.firstChild.nodeType === Node.ELEMENT_NODE) {
+        firstSet.appendChild(marquee.firstChild);
+      } else {
+        marquee.removeChild(marquee.firstChild);
+      }
+    }
+
+    const secondSet = firstSet.cloneNode(true);
+    secondSet.setAttribute("aria-hidden", "true");
+    marquee.append(firstSet, secondSet);
+  }
 </script>
   </body>
 </html>
